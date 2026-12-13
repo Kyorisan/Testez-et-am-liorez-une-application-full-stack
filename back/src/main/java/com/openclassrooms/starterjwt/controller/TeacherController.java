@@ -1,6 +1,6 @@
-package com.openclassrooms.starterjwt.controllers;
+package com.openclassrooms.starterjwt.controller;
 
-import com.openclassrooms.starterjwt.dto.TeacherDto;
+import com.openclassrooms.starterjwt.controller.dto.TeacherDto;
 import com.openclassrooms.starterjwt.mapper.TeacherMapper;
 import com.openclassrooms.starterjwt.models.Teacher;
 import com.openclassrooms.starterjwt.services.TeacherService;

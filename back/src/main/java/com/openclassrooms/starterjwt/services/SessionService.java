@@ -27,7 +27,8 @@ public class SessionService {
     }
 
     public void delete(Long id) {
-        this.sessionRepository.deleteById(id);
+        Session session = this.getById(id);
+        this.sessionRepository.delete(session);
     }
 
     public List<Session> findAll() {
@@ -35,44 +36,43 @@ public class SessionService {
     }
 
     public Session getById(Long id) {
-        return this.sessionRepository.findById(id).orElse(null);
+        return this.sessionRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Session not found with id: " + id));
     }
 
     public Session update(Long id, Session session) {
+        this.getById(id);
         session.setId(id);
         return this.sessionRepository.save(session);
     }
 
     public void participate(Long id, Long userId) {
-        Session session = this.sessionRepository.findById(id).orElse(null);
-        User user = this.userRepository.findById(userId).orElse(null);
-        if (session == null || user == null) {
-            throw new NotFoundException();
-        }
+        Session session = this.getById(id);
+        User user = this.userRepository.findById(userId)
+                .orElseThrow(() -> new NotFoundException("User not found with id: " + userId));
 
-        boolean alreadyParticipate = session.getUsers().stream().anyMatch(o -> o.getId().equals(userId));
-        if (alreadyParticipate) {
-            throw new BadRequestException();
+        if (this.isParticipating(session, userId)) {
+            throw new BadRequestException("User " + userId + " already participates in session " + id);
         }
 
         session.getUsers().add(user);
-
         this.sessionRepository.save(session);
     }
 
     public void noLongerParticipate(Long id, Long userId) {
-        Session session = this.sessionRepository.findById(id).orElse(null);
-        if (session == null) {
-            throw new NotFoundException();
+        Session session = this.getById(id);
+
+        if (!this.isParticipating(session, userId)) {
+            throw new BadRequestException("User " + userId + " does not participate in session " + id);
         }
 
-        boolean alreadyParticipate = session.getUsers().stream().anyMatch(o -> o.getId().equals(userId));
-        if (!alreadyParticipate) {
-            throw new BadRequestException();
-        }
-
-        session.setUsers(session.getUsers().stream().filter(user -> !user.getId().equals(userId)).collect(Collectors.toList()));
-
+        session.setUsers(session.getUsers().stream()
+                .filter(user -> !user.getId().equals(userId))
+                .collect(Collectors.toList()));
         this.sessionRepository.save(session);
+    }
+
+    private boolean isParticipating(Session session, Long userId) {
+        return session.getUsers().stream().anyMatch(user -> user.getId().equals(userId));
     }
 }

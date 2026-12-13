@@ -1,4 +1,4 @@
-package com.openclassrooms.starterjwt.dto;
+package com.openclassrooms.starterjwt.controller.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Email;

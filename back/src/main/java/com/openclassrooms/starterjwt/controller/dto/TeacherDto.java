@@ -1,4 +1,4 @@
-package com.openclassrooms.starterjwt.dto;
+package com.openclassrooms.starterjwt.controller.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

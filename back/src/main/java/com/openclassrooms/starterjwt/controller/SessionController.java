@@ -1,6 +1,6 @@
-package com.openclassrooms.starterjwt.controllers;
+package com.openclassrooms.starterjwt.controller;
 
-import com.openclassrooms.starterjwt.dto.SessionDto;
+import com.openclassrooms.starterjwt.controller.dto.SessionDto;
 import com.openclassrooms.starterjwt.mapper.SessionMapper;
 import com.openclassrooms.starterjwt.models.Session;
 import com.openclassrooms.starterjwt.services.SessionService;
