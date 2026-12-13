@@ -1,3 +1,4 @@
+name: yoga-app
 services:
   mysql:
     image: 'mysql:latest'
