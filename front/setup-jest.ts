@@ -1,4 +1,6 @@
-import 'jest-preset-angular/setup-jest';
+import { setupZoneTestEnv } from 'jest-preset-angular/setup-env/zone';
+
+setupZoneTestEnv();
 
 /* global mocks for jsdom */
 const mock = () => {
@@ -28,3 +30,13 @@ Object.defineProperty(document.body.style, 'transform', {
 
 /* output shorter and more meaningful Zone error stack traces */
 // Error.stackTraceLimit = 2;
+
+/* jsdom ne sait pas lire les règles CSS récentes d'Angular Material (@layer) : on masque ce bruit sans impact */
+const originalConsoleError = console.error;
+console.error = (...args: unknown[]): void => {
+  const message = args[0] instanceof Error ? args[0].message : String(args[0]);
+  if (message.includes('Could not parse CSS stylesheet')) {
+    return;
+  }
+  originalConsoleError(...args);
+};
