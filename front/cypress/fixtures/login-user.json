@@ -1,0 +1,9 @@
+{
+  "token": "fake-jwt-user",
+  "type": "Bearer",
+  "id": 2,
+  "username": "john@doe.com",
+  "firstName": "John",
+  "lastName": "Doe",
+  "admin": false
+}

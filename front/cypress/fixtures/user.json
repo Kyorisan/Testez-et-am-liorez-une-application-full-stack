@@ -1,0 +1,9 @@
+{
+  "id": 2,
+  "email": "john@doe.com",
+  "firstName": "John",
+  "lastName": "Doe",
+  "admin": false,
+  "createdAt": "2026-11-15T09:30:00",
+  "updatedAt": "2026-12-01T18:00:00"
+}

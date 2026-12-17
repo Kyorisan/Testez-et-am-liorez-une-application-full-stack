@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "Morning yoga",
+    "date": "2026-12-20T00:00:00.000+00:00",
+    "teacher_id": 1,
+    "description": "A gentle session to wake up the body.",
+    "users": [3, 4],
+    "createdAt": "2026-12-01T10:00:00",
+    "updatedAt": "2026-12-02T10:00:00"
+  },
+  {
+    "id": 2,
+    "name": "Evening stretch",
+    "date": "2026-12-22T00:00:00.000+00:00",
+    "teacher_id": 2,
+    "description": "Relax after a long day of work.",
+    "users": [],
+    "createdAt": "2026-12-01T10:00:00",
+    "updatedAt": "2026-12-01T10:00:00"
+  }
+]
