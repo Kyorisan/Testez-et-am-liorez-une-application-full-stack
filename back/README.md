@@ -1,30 +1,33 @@
 # Yoga App !
 
-Backend de l'application Yoga App !.
+Backend de l'application réalisé avec Spring Boot, Maven et Docker.
 
+## 1. Configuration du back
 
-## Configuration du back
+```
+- name: back
+- port: 8080
+```
 
-    - name: back
-    - port: 8080
+## 2. Pré-requis pour le bon fonctionnement du back
 
-## Pré-requis pour le bon fonctionnement du back :
+```
+- JDK 21 ou plus (compatible JDK 25)
+- Docker
+- Docker Compose
+- Maven 3.9.3 (https://archive.apache.org/dist/maven/maven-3/3.9.3/binaries/) ou plus
+```
 
-    -> JDK 21
-    -> Docker
-    -> Docker Compose
-    -> Maven 3.9.3 (https://archive.apache.org/dist/maven/maven-3/3.9.3/binaries/) ou plus
-
-## Démarrage du back
-Pour démarrer le back, il :
-- démarrer Docker-Desktop sur votre poste de travail local.
-- lancer une console, se placer à la racine du projet et exécuter la commande Maven :
+## 3. Démarrage du back
+Afin que le back puisse démarrer, vous devez d'abord 
+- avoir démarrer Docker-Desktop sur votre poste de travail local.
+- avoir lancer une console, se placer à la racine du projet et exécuter la commande Maven suivante :
 ```
 mvn spring-boot:run
 ```
 Cette commande va :
-- initialiser le container Docker qui contient la base de données
-- lancer l'application back et le connecter à la base de données précédemment créée
+- initialiser le container Docker qui contient la base de données.
+- lancer l'application back et le connecter à la base de données précédemment créée.
 
 Les traces logs devraient ressemblées à ceci :
 ```
@@ -84,13 +87,12 @@ Vous pouvez vous connecter à la base de données et vérifier que la table ```U
 Pour cela, cliquez sur le lien `back_mysql` ce qui vous amènera sur la vue complète de la base de données.
 Dans l'onglet ```Exec```, il faut :
 
-1. se connecter à la base de données. Tapez la commande ci-dessous
+1. Se connecter à la base de données. Tapez la commande ci-dessous :
 
     ```
     mysql -u user_test -p
     ```
-   L'invite de commande demandera le mot de passe. Il est : ```test_password```.
-
+   L'invite de commande demandera le mot de passe, il s'agit de ```test_password```.
 
 2. Se connecter au schéma de base de données `test`. Dans l'invite de commande, tapez la commande ci-dessous :
 
@@ -104,7 +106,7 @@ Dans l'onglet ```Exec```, il faut :
     INSERT INTO users(first_name, last_name, admin, email, password) VALUES ('Admin', 'Admin', true, 'yoga@studio.com', '$2a$10$.Hsa/ZjUVaHqi0tp9xieMeewrnZxrZ5pQRzddUXE/WjDu2ZThe6Iq');
     ```
    
-3. Vérifier le contenu de la table `users`.
+4. Vérifier le contenu de la table `users`.
 
     ```
     select * from users;
@@ -112,16 +114,41 @@ Dans l'onglet ```Exec```, il faut :
    Le résultat devrait afficher les données de l'utilisateur inséré précédemment.
    
    Ce script crée l'utilisateur admin par défaut :
-
+   ```
    - login: yoga@studio.com
    - password: test!1234
+   ```
+5. Ajouter des enseignants, nécessaires pour créer une session depuis le front :
+
+    ```
+    INSERT INTO teachers(first_name, last_name) VALUES ('Margot', 'DELAHAYE'), ('Hélène', 'THIERCELIN');
+    ```
 
 La capture d'écran ci-dessous résume les étapes précédentes :
 
 ![2-docker-desktop-bdd](pictures/2-docker-desktop-bdd.png)
 
 
-## Ressources
+## 4. Tests
+
+Les tests (JUnit 5 + Mockito) se trouvent dans `src/test/java` :
+
+- `services/` et `security/` : tests unitaires, dépendances mockées avec Mockito ;
+- `controller/*IntegrationTest` : tests d'intégration en mode `@SpringBootTest` + MockMvc, sur une base H2 en mémoire.
+
+Docker n'est pas nécessaire pour lancer les tests. Depuis le dossier `back/` :
+
+```
+mvn clean test       # lance les tests et génère le rapport de couverture
+mvn clean verify     # idem + vérifie le seuil de 80 % sur chaque indicateur
+```
+
+Le rapport de couverture JaCoCo est généré dans `target/site/jacoco/index.html`.
+Les packages DTO (`controller/dto`, `payload`) et le code généré (MapStruct, Lombok) sont exclus de la mesure.
+
+Plus de détails dans le [README à la racine](../README.md).
+
+## 5. Ressources
 
 
 ### Collection Postman

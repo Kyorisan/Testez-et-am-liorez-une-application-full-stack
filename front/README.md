@@ -1,48 +1,43 @@
-# Yoga
+# Yoga App - Front-end
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.16.
+Front de l'application Yoga App, généré avec [Angular CLI](https://github.com/angular/angular-cli) 19.2.
 
-## Start the project
+La documentation complète du projet (installation, back, tests et couverture) est dans le [README à la racine](../README.md).
 
-Git clone:
+## Lancer le front
 
-> git clone https://github.com/OpenClassrooms-Student-Center/P5-Full-Stack-testing
+```bash
+npm install
+npm run start
+```
 
-Go inside folder:
+L'application est disponible sur http://localhost:4200. Le back doit être lancé sur le port 8080.
 
-> cd yoga
+## Tests unitaires et d'intégration (Jest)
 
-Install dependencies:
+```bash
+npm run test # lance tous les tests
+npm run test:watch # mode watch
+npx jest --coverage # tests + rapport de couverture
+```
 
-> npm install
+- Rapport de couverture : `coverage/jest/index.html`
+- Rapport des tests : `coverage/jest/test-report.html`
 
-Launch Front-end:
+## Tests end-to-end (Cypress)
 
-> npm run start;
+```bash
+npm run e2e # mode graphique
 
+# ou en headless, pour le rapport de couverture complet :
+npx ng run yoga:serve-coverage # terminal 1
+npm run cypress:run # terminal 2
+```
 
-### Test
+Générer le rapport de couverture (après les tests e2e) :
 
-#### E2E
+```bash
+npm run e2e:coverage
+```
 
-Launching e2e test:
-
-> npm run e2e
-
-Generate coverage report (you should launch e2e test before):
-
-> npm run e2e:coverage
-
-Report is available here:
-
-> front/coverage/lcov-report/index.html
-
-#### Unitary test
-
-Launching test:
-
-> npm run test
-
-for following change:
-
-> npm run test:watch
+- Rapport de couverture : `coverage/e2e/lcov-report/index.html`
